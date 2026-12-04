@@ -1,0 +1,275 @@
+{
+	"name": "cf-phone-tunnel",
+	"publisher": "xigong",
+	"displayName": "%displayName%",
+	"description": "%description%",
+	"version": "1.0.0",
+	"license": "MIT",
+	"author": {
+		"name": "xigong",
+		"url": "https://github.com/hongkong7530"
+	},
+	"repository": "https://github.com/hongkong7530/breezell-cf-phone-tunnel",
+	"icon": "media/icon.png",
+	"engines": {
+		"vscode": "^1.90.0"
+	},
+	"extensionKind": [
+		"ui",
+		"workspace"
+	],
+	"categories": [
+		"Productivity"
+	],
+	"keywords": [
+		"cloudflare",
+		"tunnel",
+		"cloudflared",
+		"trycloudflare",
+		"phone",
+		"remote",
+		"mobile"
+	],
+	"main": "./dist/extension.js",
+	"activationEvents": [
+		"onStartupFinished"
+	],
+	"breezell": {
+		"apiVersion": 1,
+		"permissions": [
+			"agent.tools"
+		],
+		"source": "open"
+	},
+	"contributes": {
+		"viewsContainers": {
+			"activitybar": [
+				{
+					"id": "cfPhoneTunnel",
+					"title": "%displayName%",
+					"icon": "media/icon.svg"
+				}
+			]
+		},
+		"views": {
+			"cfPhoneTunnel": [
+				{
+					"type": "webview",
+					"id": "cfPhoneTunnel.view",
+					"name": "%view.control%"
+				}
+			]
+		},
+		"commands": [
+			{
+				"command": "cfPhoneTunnel.openPanel",
+				"title": "%cmd.openPanel%",
+				"category": "%displayName%",
+				"icon": "$(cloud)"
+			},
+			{
+				"command": "cfPhoneTunnel.importApiKey",
+				"title": "%cmd.importApiKey%",
+				"category": "%displayName%"
+			},
+			{
+				"command": "cfPhoneTunnel.menu",
+				"title": "%cmd.menu%",
+				"category": "%displayName%"
+			},
+			{
+				"command": "cfPhoneTunnel.start",
+				"title": "%cmd.start%",
+				"category": "%displayName%"
+			},
+			{
+				"command": "cfPhoneTunnel.stop",
+				"title": "%cmd.stop%",
+				"category": "%displayName%"
+			},
+			{
+				"command": "cfPhoneTunnel.restart",
+				"title": "%cmd.restart%",
+				"category": "%displayName%"
+			},
+			{
+				"command": "cfPhoneTunnel.copyUrl",
+				"title": "%cmd.copyUrl%",
+				"category": "%displayName%"
+			},
+			{
+				"command": "cfPhoneTunnel.openPhoneSettings",
+				"title": "%cmd.openPhoneSettings%",
+				"category": "%displayName%"
+			},
+			{
+				"command": "cfPhoneTunnel.showLog",
+				"title": "%cmd.showLog%",
+				"category": "%displayName%"
+			},
+			{
+				"command": "cfPhoneTunnel.setNamedToken",
+				"title": "%cmd.setNamedToken%",
+				"category": "%displayName%"
+			},
+			{
+				"command": "cfPhoneTunnel.clearNamedToken",
+				"title": "%cmd.clearNamedToken%",
+				"category": "%displayName%"
+			},
+			{
+				"command": "cfPhoneTunnel.installCloudflared",
+				"title": "%cmd.installCloudflared%",
+				"category": "%displayName%"
+			},
+			{
+				"command": "cfPhoneTunnel.enableAgentTool",
+				"title": "%cmd.enableAgentTool%",
+				"category": "%displayName%"
+			}
+		],
+		"configuration": {
+			"title": "%displayName%",
+			"properties": {
+				"cfPhoneTunnel.mode": {
+					"type": "string",
+					"enum": [
+						"quick",
+						"named"
+					],
+					"enumDescriptions": [
+						"%cfg.mode.quick%",
+						"%cfg.mode.named%"
+					],
+					"default": "quick",
+					"description": "%cfg.mode%"
+				},
+				"cfPhoneTunnel.apiKeyFile": {
+					"type": "string",
+					"default": "",
+					"description": "%cfg.apiKeyFile%"
+				},
+				"cfPhoneTunnel.localPort": {
+					"type": "number",
+					"default": 7421,
+					"minimum": 1024,
+					"maximum": 65535,
+					"description": "%cfg.localPort%"
+				},
+				"cfPhoneTunnel.namedHostname": {
+					"type": "string",
+					"default": "",
+					"description": "%cfg.namedHostname%"
+				},
+				"cfPhoneTunnel.autoStart": {
+					"type": "boolean",
+					"default": false,
+					"description": "%cfg.autoStart%"
+				},
+				"cfPhoneTunnel.autoRestart": {
+					"type": "boolean",
+					"default": true,
+					"description": "%cfg.autoRestart%"
+				},
+				"cfPhoneTunnel.protocol": {
+					"type": "string",
+					"enum": [
+						"auto",
+						"quic",
+						"http2"
+					],
+					"default": "auto",
+					"description": "%cfg.protocol%"
+				},
+				"cfPhoneTunnel.copyOnReady": {
+					"type": "boolean",
+					"default": true,
+					"description": "%cfg.copyOnReady%"
+				},
+				"cfPhoneTunnel.cloudflaredPath": {
+					"type": "string",
+					"default": "",
+					"description": "%cfg.cloudflaredPath%"
+				},
+				"cfPhoneTunnel.downloadMirrors": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					},
+					"default": [
+						""
+					],
+					"description": "%cfg.downloadMirrors%"
+				},
+				"cfPhoneTunnel.checkFallbackIps": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					},
+					"default": [
+						"104.16.231.132",
+						"104.18.32.47",
+						"188.114.96.1",
+						"162.159.140.1"
+					],
+					"description": "%cfg.checkFallbackIps%"
+				},
+				"cfPhoneTunnel.extraArgs": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					},
+					"default": [],
+					"description": "%cfg.extraArgs%"
+				}
+			}
+		},
+		"breezell": {
+			"launcher": {
+				"command": "cfPhoneTunnel.openPanel",
+				"sidebar": true
+			},
+			"tools": [
+				{
+					"name": "cf_tunnel",
+					"displayName": "CF Phone Tunnel",
+					"description": "Controls the Cloudflare tunnel that exposes this computer's phone-control port (default 7421) to the internet so the phone app can connect from any network. action=status returns the state and public URL; start/stop/restart change it. A quick tunnel gets a new https://*.trycloudflare.com URL on every start and may be rate limited; a named tunnel (configured on the plugin page with the user's Cloudflare API token) keeps a fixed hostname. The user must paste the URL into Settings > Phone > External address when it changes. Stopping or restarting cuts off a phone that is connected through the tunnel.",
+					"inputSchema": {
+						"type": "object",
+						"properties": {
+							"action": {
+								"type": "string",
+								"enum": [
+									"status",
+									"start",
+									"stop",
+									"restart"
+								],
+								"description": "status: read only. start/stop/restart: change the tunnel."
+							}
+						},
+						"required": [
+							"action"
+						]
+					},
+					"modes": [
+						"chat",
+						"agent",
+						"entanglement"
+					]
+				}
+			]
+		}
+	},
+	"scripts": {
+		"build": "node tools/breezell-plugin.mjs build",
+		"watch": "node tools/breezell-plugin.mjs build --watch",
+		"validate": "node tools/breezell-plugin.mjs validate",
+		"package:open": "node tools/breezell-plugin.mjs pack --open",
+		"package:closed": "node tools/breezell-plugin.mjs pack --closed",
+		"submit": "node tools/breezell-plugin.mjs submit"
+	},
+	"devDependencies": {
+		"esbuild": "^0.25.0"
+	}
+}
